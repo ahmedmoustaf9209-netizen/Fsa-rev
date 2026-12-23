@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FSA من الصفر</title>
+<meta name="claude:search" content="موقع مذاكرة بالعربي لمادة Financial Statement Analysis من الصفر. فيه شرح نسب الديون والربحية والمستثمرين والبنوك، وأسئلة اختيار من متعدد، ومسائل أرقامها بتتغير مع الحل، وتدريب على تأثير العمليات.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f8f5;--card:#fff;--ink:#10271d;--g:#0f6b45;--on:#fff;--line:#cfe0d6;--hi:#ffe66b;--ok:#d5f3df;--no:#ffdcd8;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1a14;--card:#13261d;--ink:#e6f2ec;--g:#5fd39b;--on:#06140d;--line:#2a4638;--hi:#5c5010;--ok:#174a2c;--no:#5a2420}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1a14;--card:#13261d;--ink:#e6f2ec;--g:#5fd39b;--on:#06140d;--line:#2a4638;--hi:#5c5010;--ok:#174a2c;--no:#5a2420}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Cairo,Tahoma,sans-serif}
+main,header{max-width:720px;margin:auto;padding:12px}
+h1{font-size:2rem;margin:0;font-weight:900;color:var(--g)}
+h2{font-size:1.15rem;margin:24px 0 8px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+nav button{white-space:nowrap}
+nav .on,.new{background:var(--g);color:var(--on);border-color:var(--g);font-weight:700}
+details,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+.f{direction:ltr;text-align:left;border-inline-start:4px solid var(--g);padding:2px 10px;margin:10px 0 0;font-weight:700}
+.q p{margin:0 0 8px;font-weight:700;white-space:pre-line}
+.q button{display:block;width:100%;text-align:start;margin:5px 0}
+.q button.ok{background:var(--ok)}.q button.no{background:var(--no)}
+.e{background:var(--hi);border-radius:6px;padding:4px 10px;white-space:pre-line}
+.t{overflow-x:auto;direction:ltr}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:2px 6px;text-align:center}td:first-child{text-align:left;min-width:170px}
+.bar{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.bar button{flex:1;white-space:nowrap}.bar .on{background:var(--g);color:var(--on);font-weight:700}
+.card{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border:2px solid var(--g);border-radius:16px;background:var(--card);font-weight:700;font-size:1.1rem;white-space:pre-line;touch-action:pan-y;user-select:none;cursor:pointer}.card.back{background:var(--hi)}
+</style>
+</head>
+<body>
+<header><h1>FSA من الصفر</h1><div>اقرا الشرح، حل، وارجع لأخطائك. <b id="sc"></b></div><nav id="nav"></nav></header>
+<main id="m"></main>
+<script>
+const L={
+start:`#يعني إيه المادة دي؟
+Financial Statement Analysis: بنقرا القوائم المالية ونحكم على الشركة بنِسَب. النسبة ببساطة رقم مقسوم على رقم.
+#Balance Sheet (اللي عندنا واللي علينا)
+=Assets = Liabilities + Equity
+Assets = ممتلكات الشركة: Current (cash, A/R, inventory, securities) و Fixed (أرض ومباني وآلات) و Intangibles (goodwill, patents, trademarks, copyrights, franchise).
+Liabilities = فلوس للغير: Current (خلال سنة) و Long-term.
+=Equity = Common stock + APIC + Preferred + Retained earnings − Retained loss − Treasury stock
+Equity = حق الملاك.
+#Income Statement (كسبنا ولا خسرنا)
+=Net Sales − COGS = Gross Profit
+=Gross Profit − Operating Expenses = EBIT
+=EBIT − Interest = EBT
+=EBT − Tax = Net Income
+#أدوات هتحتاجها في كل مسألة
+=Average = (Beginning + Ending) ÷ 2
+=Tax rate = Tax ÷ EBT
+=Ending R/E = Beginning R/E + NI − Dividends
+=Number of shares = Stock amount ÷ Par
+#تذاكر إزاي؟
+1) الصفحة دي. 2) الديون ثم الربحية ثم المستثمرين. 3) في كل فصل حل مسائل لحد ما تجيب 5 ورا بعض صح. 4) تأثير العمليات. 5) فصل 11 و12 حفظ. 6) صفّي تبويب «أخطائي».`,
+ch7:`#الفكرة
+سؤالين: الشركة تقدر ترد أصل الدين؟ (Balance Sheet) وتقدر تدفع الفايدة؟ (Income Statement).
+=Debt Ratio = TL ÷ TA
+كام من الأصول متمول بديون. الأقل أحسن.
+=Debt/Equity = TL ÷ TE
+فلوس الدائنين قصاد فلوس الملاك. الأقل أحسن.
+=Debt to Tangible Net Worth = TL ÷ (TE − Intangibles)
+الأكثر تحفظًا (most conservative).
+=Capitalization = LTL ÷ (LTL + TE)
+=TIE = EBIT ÷ (Interest Expense + Capitalized Interest)
+=Fixed Charge Coverage = (EBIT + ⅓ Rentals) ÷ (Interest + Capitalized + ⅓ Rentals)
+في الاتنين دول الأعلى أحسن.
+#فخاخ الامتحان
+Minority interest و Redeemable preferred و Deferred taxes تتحسب Liabilities. أما Callable أو Non-redeemable preferred فـ Equity.
+لو جبت TE من TA − TL متضيفش Retained earnings تاني. وفي Debt Ratio العادية متطرحش Intangibles.
+#الفايدة المرسملة (Capitalized)
+فايدة اتضافت على تكلفة أصل. لو المصروف 45,000 و40% من الإجمالي مرسمل: المصروف = 60%، يبقى المرسمل = 45,000 × 40 ÷ 60 = 30,000.
+خد بالك: الملزمة بتعتبر (نسبة السندات × قيمتها) هي المصروف وتزود عليه المرسمل، مع إن المنطقي إنها إجمالي الفايدة. اسأل الدكتور، ولو معتمد طريقته امشي عليها.`,
+ch8:`#الفكرة
+الشركة بتكسب قد إيه من المبيعات، ومن الأصول، ومن فلوس أصحاب التمويل.
+=Gross / Operating / Net Margin = (Gross Profit, EBIT, NI) ÷ Net Sales
+=Total Asset Turnover = Sales ÷ Avg Total Assets
+=ROA = NI ÷ Avg Total Assets = Net Margin × Turnover (DuPont)
+=Operating Assets = TA − Construction in progress − Leased to others − LT investments − Intangibles
+=Operating Asset Turnover = Sales ÷ Avg Operating Assets
+=Return on Operating Assets = EBIT ÷ Avg Operating Assets
+=ROI = [NI + Interest × (1 − Tax rate)] ÷ (LTL + TE)
+=ROE = (NI − Redeemable pref. dividends) ÷ Avg Equity
+=ROCE = (NI − Preferred dividends) ÷ (TE − Preferred)
+=ROA < ROI < ROE < ROCE (usually)
+#معدلات الدوران
+=Fixed Asset Turnover = Sales ÷ Avg Fixed Assets
+=Inventory Turnover = COGS ÷ Avg Inventory
+=A/R Turnover = Credit Sales ÷ Avg Gross A/R
+Gross A/R = Net A/R + AFDA.`,
+ch9:`#الفكرة
+نسب بتهم المستثمر اللي هيشتري السهم.
+=DFL = %Δ NI ÷ %Δ EBIT = EBIT ÷ EBT
+الرافعة المالية: الربح بيتأثر قد إيه بتغير EBIT. بتربط نسب مئوية مش مبالغ.
+=EPS = (NI − Pref. dividends) ÷ Weighted avg. common shares
+=DPS = Common dividends ÷ Weighted avg. common shares
+=Book Value/share = (TE − Preferred) ÷ Ending common shares
+الممتاز يتحسب بـ liquidation value لو مديهالك، غير كده بالـ par.
+=P/E = Ending market price ÷ Diluted EPS
+=Payout = DPS ÷ Diluted EPS
+=Dividend Yield = DPS ÷ Ending market price
+=Retained Earnings Ratio = (NI − Dividends) ÷ NI
+#Stock split و Stock dividend
+الأسهم بتزيد، فتعدّل EPS السنين اللي فاتت بس: split 2 for 1 اقسم على 2، وتوزيع 40% اقسم على 1.4.
+#المتوسط المرجح للأسهم
+50,000 سهم وأصدرنا 25,000 أول أبريل: 50,000 × 3/12 + 75,000 × 9/12 = 68,750.`,
+ch11:`#مين بيهتم بإيه؟ (حفظ)
+=Loan officers: Debt/Equity (most), Profitability/EPS (least)
+=Controllers: Profitability/EPS (most), Debt (least)
+=CPAs: ROE + Current ratio (most), Debt (least)
+=CFAs: ROE (most), Liquidity (least)
+في التقارير السنوية: EPS أكتر نسبة بتظهر، و Tax rate أقل نسبة.`,
+ch12:`#البنك
+أهم أصل Loans وأهم التزام Deposits. Earning assets (بتجيب فايدة): loans, investments, leases, money market. غير المدرة: cash, premises, fixed assets.
+=Interest Margin = Interest Revenue − Interest Expense
+=Earning Assets ÷ Total Assets
+=Equity Capital ÷ Total Assets
+=Interest Margin ÷ Avg Earning Assets
+=Deposits Times Capital = Avg Deposits ÷ Avg Equity
+=Loan Loss Coverage = (EBT + Provision) ÷ Net Charge-offs
+=Loans ÷ Deposits`,
+fx:`#إزاي تحل
+=Current = CA ÷ CL
+=Quick = (Cash + Securities + A/R) ÷ CL
+=Cash ratio = (Cash + Securities) ÷ CL
+الافتراض: TIE و Current و Quick أكبر من 1، و Debt و Cash أصغر من 1.
+البسط والمقام اتحركوا بنفس المبلغ وفي نفس الاتجاه: نسبة أقل من 1 تمشي معاهم، وأكبر من 1 تمشي عكسهم.
+بمبالغ مختلفة: «امشي مع الأكبر» مش مضمونة، جرّب بأرقام.
+EBIT مبيتأثرش بالفايدة ولا الضريبة ولا مكسب أو خسارة بيع الأصول الثابتة.
+الإشارات تحت هي إجابات الملزمة. ★ = جه في امتحانات.`,
+err:`#أخطائي
+أي سؤال تغلط فيه بيتحفظ هنا، ولما تحله صح بيتشال.`};
+const Q={
+start:`Total assets equal:|Liabilities + Equity|Liabilities − Equity|Sales − Expenses|Current assets only
+EBIT is the profit before:|Interest and taxes|Cost of goods sold|Operating expenses|Sales returns
+Which one is an intangible asset?|Goodwill|Inventory|Land|Accounts receivable
+Treasury stock is:|Deducted from equity|Added to liabilities|A current asset|Added to equity`,
+ch7:`The debt ratio indicates:|The firm's ability to pay long-term obligations|The ability to pay current obligations|The efficiency of using assets|Profit on sales
+Which gives a guide to carrying debt from an income perspective?|Times interest earned|Debt ratio|Debt to equity|Current ratio|!من قايمة الدخل: TIE و Fixed charge.
+The most conservative ratio is:|Debt to tangible net worth|Debt ratio|Debt to equity|!بيشيل الـ intangibles من المقام.
+The least conservative ratio is:|Debt ratio|Debt to equity|Debt to tangible net worth
+Which is subtracted in the denominator of the debt ratio?|None of these|Patents|Trademarks|Marketable securities
+Which is subtracted in debt to tangible net worth?|Goodwill|Land|Bonds payable|Inventory
+Which is NOT a definite commitment to pay funds?|Minority interest|Bonds payable|Notes payable|Wages payable
+Which is not considered a liability?|Callable preferred stock|Lease obligations|Deferred taxes|Minority interest
+TIE is primarily a measure of:|Long-term debt paying ability|Liquidity|Activity|Profitability
+A TIE of 0.20 to 1 means:|Net income is less than interest expense, including capitalized|The cash flow is less than net income|The cash flow exceeds net income|The principal can be refinanced|!دي صيغة الملزمة.
+A TIE of 0 means:|The firm will default on its interest payment|The principal will never be due|Cash flow exceeds net income|The firm can repay the principal
+Which will increase TIE?|Higher sales with the same interest expense|More bonds with the same operating income|Higher interest rates|Higher preferred dividends
+Which will decrease TIE?|Higher COGS with the same interest expense|Retiring bonds|Lower interest rates|Higher preferred dividends|!التوزيعات مبتأثرش على TIE.
+Capital leases appear in the notes but not the statements. Then:|The debt ratio is understated|TIE is understated|Fixed charge coverage is understated|Working capital is understated
+Company A has $500,000 long-term debt, B has $50,000. So:|The amounts alone are not enough to judge|A has higher TIE|B has higher TIE|B borrows better|!الأرقام المطلقة مبتقارنش.`,
+ch8:`Which is NOT an operating asset?|Building leased to others|Land in use|Inventory|Receivables
+Total asset turnover measures the ability to:|Generate sales using total assets|Generate profit on sales|Earn profit on total assets|Cover long-term debt
+Operating asset turnover measures the ability to:|Generate sales using productive assets|Generate profit on sales|Move inventory|Cover long-term debt
+Return on investment measures return to:|All long-term suppliers of funds|All suppliers of funds|Stockholders only|All long-term creditors
+Return on assets measures return to:|All suppliers of funds|Common stockholders only|Long-term creditors only|Stockholders only
+Return on equity is computed for:|Common and non-redeemable preferred stock|Common and redeemable preferred stock|Preferred stock only|Common stock only
+Which usually has the highest percent?|Return on common equity|Return on assets|Return on investment|Return on total equity
+Who bears the highest risk?|Common shareholders|Bondholders|Banks|Preferred shareholders
+Which is not a base for measuring profit?|Intangible assets|Owners' equity|Productive assets|Revenues
+DuPont return on assets equals:|Net profit margin × total asset turnover|Inventory turnover × gross margin|ROE × dividend payout|ROI × investment turnover
+ROA cannot fall when:|Margin rises and turnover rises|Margin falls and turnover rises|Margin rises and turnover falls|Margin falls and turnover falls
+What could reduce ROA while net margin is increasing?|Buying a new building at year end|Selling investments at year end|A decline in book value|Faster operating asset turnover|!المقام (الأصول) كبر.
+Sales to fixed assets will be abnormally HIGH in:|A labor-intensive industry|A highly mechanized facility|A recent purchase of land|!أصول ثابتة قليلة.
+Sales to fixed assets will be abnormally LOW in:|A highly mechanized facility|A labor-intensive industry|A recent sale of land
+Which most likely raises net profit margin?|Lower operating expenses|Higher sales|Lower preferred dividends|Higher cost of sales
+Gross margin matters to merchandisers because:|Cost of goods sold is usually the largest expense|Selling expenses are high|Property investment is high|It measures collection ability
+Gross profit analysis is NOT useful for:|Estimating administrative expenses|Projecting profitability|Insurance claims on inventory|Interim statements
+Which is NOT a nonrecurring item?|Interest expense|Discontinued operations|Extraordinary item|Change in accounting principle
+Equity earnings are a problem because they:|Are usually greater than the related cash flow|Are extraordinary|Are nonrecurring|Are always equal to dividends
+A decline in gross margin can NOT be caused by:|Selling prices increasing|Inventory cost rising faster than prices|Theft|A mix with lower-margin products`,
+ch9:`Earnings per share is computed for:|Common stock only|Redeemable preferred stock|Convertible bonds|Common and preferred stock
+The P/E ratio is:|A measure of future earning power as seen by investors|A measure of past earning ability|Price related to dividends|Price related to total net income
+Dividends per share ÷ earnings per share is:|Dividend payout|Dividend yield|Price/earnings|Book value per share
+Dividends per share ÷ market price is:|Dividend yield|Dividend payout|Price/earnings|Book value per share
+Percentage of earnings retained equals:|This year's retained earnings ÷ net income|Dividend yield|Dividend payout|Return on common equity
+If dividend payout increases, what decreases?|Percentage of earnings retained|Dividend yield|Earnings per share|Price/earnings
+Which measures risk in the capital structure?|Degree of financial leverage|Book value per share|Dividend payout|Dividend yield
+Financial leverage is a good strategy with:|Steady or rising profits|A high debt ratio|Cyclical profits|A declining current ratio
+Financial leverage is risky with:|Steadily declining profits|Steady profits|Rising profits|A low debt ratio and high profits
+Interest magnifies earnings because:|As earnings rise, earnings to residual owners rise faster|The rate is variable|Interest comes with debt|Interest raises earnings
+Book value may differ from market value because:|All of these|Land may have increased in value|Market value reflects future earning power|The firm owns valuable patents
+A stable dividend policy most commonly means:|Stable dividends per share|Stable dividend yield|Stable earnings per share|Rising dividends per share
+The best dividend payout ratio:|Follows no fixed rule|Equals the industry average|Equals the historical level|Is higher than competitors`,
+ch11:`Commercial loan officers rank highest:|Debt/Equity|Times interest earned|Degree of financial leverage|Inventory turnover in days
+Most important to certified financial analysts:|Profitability ratios|Liquidity ratios|Cash flow ratios|Debt ratios
+Important to CPAs:|Liquidity and profitability|Debt only|Debt and profitability|Cash flow only
+Controllers give the highest rating to:|Earnings per share|Debt to equity|Current ratio|Price/earnings
+CPAs give the least significance to:|Debt to equity|Return on equity|Earnings per share|Current ratio
+CFAs give the least significance to:|Current ratio|Return on equity|Earnings per share|Debt to equity
+Loan departments give the least significance to:|Earnings per share|Debt to equity|Current ratio|Working capital
+Least frequent in annual reports:|Income tax rate|Earnings per share|Dividends per share|Working capital`,
+ch12:`A bank's largest revenue is most likely:|Interest on loans|Fee revenue|Lease revenue|Securities gains
+A bank's largest expense is most likely:|Interest on deposits|Salaries|Income taxes|Interest on loans
+Which is NOT a bank asset?|Savings deposits|Loans|Bank building|Investment securities
+Which is NOT an earning asset?|Premises|Loans|Leases|Money market assets
+Which is NOT a bank liability?|Loans|Savings deposits|Demand deposits|Time deposits
+Total deposits times capital is:|A type of debt-to-equity ratio|A profit measure|Similar to working capital|Interest coverage|!وبيقيس proportion of debt to equity.
+Interest margin to average total assets measures control of the spread between:|Interest on loans and interest on deposits|Loans and deposits|Earning and nonearning assets|Debt and equity|!خد بالك: فرق الفوايد مش فرق القروض والودايع.
+Interest margin to earning assets is:|A profit measure|A debt-to-equity ratio|Interest coverage|Similar to working capital
+Loans to deposits is:|A type of asset to liability ratio|A profit measure|Interest coverage|A debt-to-equity ratio
+Which shows the extent of equity ownership in a bank?|Equity capital to total assets|Loans to deposits|Loan loss coverage|Deposits times capital`};
+const R=(a,b,s=1)=>a+s*Math.floor(Math.random()*(Math.floor((b-a)/s)+1)),P=a=>a[R(0,a.length-1)],m=n=>Math.round(n).toLocaleString('en-US'),x=n=>String(+n.toFixed(2)),pc=n=>(n*100).toFixed(2)+'%',usd=n=>'$'+n.toFixed(2),sg=n=>(n>0?'+':'')+x(n)+'%';
+const mk=(q,f,v,s)=>q+'|'+v.map(f).join('|')+'|!'+s;
+const G={
+ch7:[()=>{const cl=R(1e5,3e5,1e4),l=R(3e5,7e5,1e4),c=R(2e5,4e5,1e4),a=R(5e4,2e5,1e4),re=R(1e5,3e5,1e4),ts=R(1e4,6e4,1e4),i=R(2e4,8e4,1e4),tl=cl+l,te=c+a+re-ts,ta=tl+te;
+const [n,v,s]=P([['Debt ratio',[tl/ta,tl/te,l/ta,cl/ta],'TL ÷ TA'],['Debt/Equity',[tl/te,tl/ta,l/te,tl/(te+ts)],'TL ÷ TE'],['Capitalization ratio',[l/(l+te),l/ta,tl/ta,l/te],'LTL ÷ (LTL+TE)'],['Debt to tangible net worth',[tl/(te-i),tl/te,tl/(ta-i),tl/(te+i)],'TL ÷ (TE − Intangibles)']]);
+return mk(`Current liabilities ${m(cl)}, Long-term debt ${m(l)}, Common stock ${m(c)}, APIC ${m(a)}, Retained earnings ${m(re)}, Treasury stock ${m(ts)}, Intangibles ${m(i)}.\n${n}?`,pc,v,`TL = ${m(tl)}, TE = ${m(te)}, TA = ${m(ta)}\n${s} = ${pc(v[0])}`)},
+()=>{const e=R(2e5,6e5,1e4),i=R(2,8)*6000,[n,d]=P([[1,2],[1,3],[1,4],[2,5]]),c=i*n/(d-n);return mk(`EBIT ${m(e)}, interest expense ${m(i)}. ${n}/${d} of total interest is capitalized.\nTimes interest earned?`,x,[e/(i+c),e/i,e/(i+i*n/d),e/c],`Capitalized = ${m(i)} × ${n}/${d-n} = ${m(c)}\nTIE = ${m(e)} ÷ ${m(i+c)} = ${x(e/(i+c))}`)},
+()=>{const e=R(2e5,6e5,1e4),i=R(3e4,8e4,1e4),r=R(2,8)*3e4,l=r/3;return mk(`EBIT ${m(e)}, interest ${m(i)}, lease rentals ${m(r)}.\nFixed charge coverage?`,x,[(e+l)/(i+l),e/i,(e+r)/(i+r),e/(i+l)],`⅓ rentals = ${m(l)}\n(${m(e)}+${m(l)}) ÷ (${m(i)}+${m(l)}) = ${x((e+l)/(i+l))}`)}],
+ch8:[()=>{const a=R(5,20)*1e5,t=R(12,25)/10,p=R(4,15),s=a*t,n=s*p/100;return mk(`Net sales ${m(s)}, net income ${m(n)}, average total assets ${m(a)}.\nReturn on assets (DuPont)?`,pc,[n/a,n/s,n/a*1.25,n/a/2],`Margin ${p}% × Turnover ${x(t)} = ${pc(n/a)}`)},
+()=>{const n=R(1e5,3e5,1e4),i=R(2e4,9e4,1e4),t=P([.3,.4]),l=R(3e5,8e5,1e5),e=R(1e6,2e6,1e5),B=l+e;return mk(`NI ${m(n)}, interest ${m(i)}, tax rate ${t*100}%, long-term debt ${m(l)}, equity ${m(e)}.\nReturn on investment?`,pc,[(n+i*(1-t))/B,(n+i)/B,n/B,(n+i*t)/B],`[${m(n)} + ${m(i)}×${x(1-t)}] ÷ ${m(B)} = ${pc((n+i*(1-t))/B)}`)},
+()=>{const n=R(1e5,4e5,1e4),p=R(1e5,5e5,1e5),r=P([3,5,6]),d=p*r/100,e=R(1e6,3e6,1e5);return mk(`NI ${m(n)}, ${r}% preferred stock ${m(p)}, total equity ${m(e)}.\nReturn on common equity?`,pc,[(n-d)/(e-p),n/e,(n-d)/e,n/(e-p)],`Pref. div = ${m(d)}\n${m(n-d)} ÷ ${m(e-p)} = ${pc((n-d)/(e-p))}`)},
+()=>{const a=R(1e5,3e5,1e4),b=a+R(2e4,8e4,2e4),t=R(25,60,5)/10,A=(a+b)/2;return mk(`Beginning inventory ${m(a)}, ending ${m(b)}, inventory turnover ${t}.\nCost of goods sold?`,m,[A*t,a*t,b*t,(a+b)*t],`Average = ${m(A)}\nCOGS = ${m(A)} × ${t} = ${m(A*t)}`)}],
+ch9:[()=>{const f=P([1.2,1.5,2,2.5]),e=P([-40,-20,20,30,40]);return mk(`DFL is ${f} and EBIT changes by ${sg(e)}.\nNet income changes by?`,sg,[f*e,e,e/f,-f*e],`${f} × ${e}% = ${sg(f*e)}`)},
+()=>{const e=P([6,9,12,18]),k=P([2,3]),s=P([0,20,50]),v=e/k/(1+s/100);return mk(`Last year's EPS was ${usd(e)}. This year: ${k}-for-1 stock split${s?` and ${s}% stock dividend`:''}.\nRestated EPS for last year?`,usd,[v,e,e*k,e/(1+s/100),e/(k+s/100)],`${e} ÷ ${k}${s?` ÷ ${1+s/100}`:''} = ${usd(v)}`)},
+()=>{const par=P([10,20]),c=R(10,20)*1e5,p=R(1,4)*1e5,re=R(2,8)*1e5,lq=P([80,110,120]),ps=p/100,n=c/par,te=c+p+re;return mk(`Common stock ($${par} par) ${m(c)}, preferred ($100 par) ${m(p)}, retained earnings ${m(re)}, preferred liquidation value $${lq}.\nBook value per share?`,usd,[(te-ps*lq)/n,te/n,(te-p)/n,(te-ps*lq)/(n+ps)],`TE = ${m(te)}, preferred = ${m(ps)}×${lq} = ${m(ps*lq)}, shares = ${m(n)}\n${m(te-ps*lq)} ÷ ${m(n)} = ${usd((te-ps*lq)/n)}`)},
+()=>{const b=R(4,8)*1e4,a=R(1,4)*12000,[mo,k]=P([['April 1',9],['July 1',6],['October 1',3]]),w=b+a*k/12,n=R(2e5,6e5,1e4),d=R(1e4,5e4,5000),v=(n-d)/w;return mk(`NI ${m(n)}, preferred dividends ${m(d)}, ${m(b)} shares at Jan 1, ${m(a)} issued ${mo}.\nBasic EPS?`,usd,[v,(n-d)/(b+a),n/w,(n-d)/b],`W.A. = ${m(b)} + ${m(a)}×${k}/12 = ${m(w)}\n${m(n-d)} ÷ ${m(w)} = ${usd(v)}`)},
+()=>{const p=R(30,80,2),e=P([4,5,8]),d=P([1,1.5,2,3]);const [n,f,v,s]=P([['P/E ratio',x,[p/e,p/d,e/p*100,d/e],`${p} ÷ ${e}`],['Dividend payout',pc,[d/e,d/p,e/p,(e-d)/e],`${d} ÷ ${e}`],['Dividend yield',pc,[d/p,d/e,e/p,(e-d)/p],`${d} ÷ ${p}`]]);return mk(`Ending price $${p}, diluted EPS $${e}, dividends per share $${d}.\n${n}?`,f,v,`${s} = ${f(v[0])}`)}],
+ch12:[()=>{const l=R(40,90)*1e5,d=R(100,120)*1e5,r=R(60,90)*1e4,i=R(20,50)*1e4,a=R(100,150)*1e5;const [n,v,s]=P([['Loans to deposits',[l/d,d/l,l/a,l/(l+d)],`${m(l)} ÷ ${m(d)}`],['Interest margin to average earning assets',[(r-i)/a,r/a,i/a,(r-i)/d],`(${m(r)} − ${m(i)}) ÷ ${m(a)}`]]);return mk(`Loans ${m(l)}, deposits ${m(d)}, interest revenue ${m(r)}, interest expense ${m(i)}, average earning assets ${m(a)}.\n${n}?`,pc,v,`${s} = ${pc(v[0])}`)}]};
+const F=`Cash dividend declared|0++---0-
+★ Declared dividend is paid|0--++-00
+★ Dividend declared and paid|0++---0-
+Fixed asset sold at book value|000+++00
+★ Fixed asset sold at a gain|0--+++++
+★ Fixed asset sold at a loss|0+++++--
+★ Merchandise sold for cash at profit|+--+++++
+★ Merchandise sold for cash at loss|-++-++--
+★ Short-term note → long-term note, higher interest|-0++++--
+Short-term note → long-term note, same interest|000+++00
+★ Long-term loan → short-term, lower interest|+0----++
+★ Machine bought with long-term note|-++000--
+★ Bonds converted into stock|+--000++
+Inventory bought with short-term loan|-++-----
+★ A/R collected after a cash discount|-++--+--
+★ Supplier paid with a cash discount|+--+++++
+Customer balance written off|00000000
+★ Written-off account collected|00000+00
+★ Accrued interest recorded, not paid|-++-----
+★ Unrecorded operating expense paid|-++-----
+★ Depreciation recorded|-++000--
+★ Fix understated depreciation (this year)|-++000--
+Fix overstated depreciation (this year)|+--000++
+Fix understated depreciation (prior years)|0++0000-
+Common stock issued for cash|0--+++0+
+Cash from long-term loan or bonds|-+++++--
+Bonds or long-term note paid|+-----++
+Equipment bought with short-term note|-++-----
+Building bought with mortgage loan|-++000--
+Stock dividend issued|00000000
+Stock split|00000000
+Retained earnings appropriated|00000000
+A/R collected|00000+00
+Creditors paid|0--++-00
+Equipment bought for cash|000---00
+Marketable securities sold at cost|00000000
+Marketable securities sold at a gain|+--+++++
+Marketable securities sold at a loss|-++-----
+Treasury stock bought|0++---0-
+Higher sales or lower cost of sales|+--+++++`.split('\n').map(r=>r.split('|'));
+const C=['TIE','Debt ratio','Debt/Equity','Current','Quick','Cash ratio','Net income','Total equity'],W={'+':'+ يزيد','-':'− يقل','0':'0 لا تأثير'};
+const fxq=()=>{const i=R(0,39),j=R(0,7),[n,s]=F[i],a=s[j];let note=`${n}: ${C[j]} ${W[a]}`;if(i==8||i==10)note+='\nالملزمة بتثبت Debt ratio وبتغير Debt/Equity لتأثير الفايدة على Equity.';if(i==15&&j==5)note+='\nتنبيه: دي مش مضمونة، بتعتمد على قيمة Cash ratio قبل العملية.';return [n.replace('★ ','')+`\nEffect on ${C[j]}?`,W[a],...Object.values(W).filter(v=>v!=W[a]),'!'+note].join('|')};
+G.fx=[fxq,fxq,fxq];
+const N={start:'ابدأ هنا',ch7:'7 الديون',ch8:'8 الربحية',ch9:'9 المستثمرين',fx:'تأثير العمليات',ch11:'11 مين يهتم',ch12:'12 البنوك',err:'أخطائي'};
+let E=[],ok=0,all=0;try{E=JSON.parse(localStorage.fsaE||'[]')}catch(e){}
+const AR=/[\u0600-\u06FF]/,fix=s=>String(s).split('\n').map(l=>AR.test(l)?l.replace(/[\d($][\d.,%$kM()]*(?:\s*[+\-−×÷=]\s*[\d($−-][\d.,%$kM()]*)+/g,'\u2066$&\u2069'):'\u2066'+l+'\u2069').join('\n');
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null){e.textContent=t=='button'?s:fix(s);e.dir=AR.test(s)?'rtl':'ltr'}return e};
+function card(line){const p=line.split('|'),q=p.shift(),ex=p.find(v=>v[0]=='!'),o=[...new Set(p.filter(v=>v[0]!='!'))],a=o[0],d=el('div','q');d.append(el('p','',q));let done;
+o.sort(()=>Math.random()-.5).forEach(v=>{const b=el('button','',v);b.onclick=()=>{if(done)return;done=1;all++;const r=v==a;if(r)ok++;b.className=r?'ok':'no';d.querySelectorAll('button').forEach(z=>{if(z.textContent==a)z.className='ok'});E=E.filter(z=>z!=line);if(!r)E.push(line);try{localStorage.fsaE=JSON.stringify(E)}catch(e){}
+d.append(el('div','e',(r?'صح ✔':'غلط ✘، الصح:\n'+a)+(ex?'\n'+ex.slice(1):'')));sc.textContent=`صح ${ok} من ${all}`};d.append(b)});return d}
+L.start+=`
+#مثال كامل على محل صغير
+الأصول: Cash 20، A/R 30، Inventory 50، Equipment 80، Patent 20، يعني الإجمالي 200.
+اللي عليه: Current liabilities 40 و Long-term 60. وحق صاحبه Equity 100.
+قائمة الدخل: Sales 300 − COGS 180 = Gross profit 120. نطرح مصاريف 70 يبقى EBIT 50. نطرح فايدة 5 يبقى EBT 45. نطرح ضريبة 18 يبقى NI 27.
+نحلله: Debt ratio = 100÷200 = 50%، يعني نص الأصول بفلوس الناس. TIE = 50÷5 = 10 مرات، يعني الفايدة متغطية كويس. Net margin = 27÷300 = 9%، يعني كل 100 جنيه مبيعات تسيب 9. ROA = 27÷200 = 13.5%. ROE = 27÷100 = 27%.
+السيولة: Current = 100÷40 = 2.5، و Quick = 50÷40 = 1.25، و Cash = 20÷40 = 0.5.
+#قاموس المصطلحات
+A/R: فلوس لينا عند العملاء. A/P: فلوس علينا للموردين.
+AFDA: مخصص للعملاء اللي ممكن ميدفعوش.
+APIC: الزيادة اللي اتدفعت في السهم فوق قيمته الاسمية (par).
+Retained earnings: أرباح اتحجزت ومتوزعتش.
+Treasury stock: أسهم الشركة اشترتها تاني، فبتقلل حق الملاك.
+Preferred stock: سهم ممتاز بياخد توزيعه قبل العادي. الـ Redeemable بيترد، فشبه الدين.
+Minority (noncontrolling) interest: نصيب ناس من برا في شركة تابعة.
+Capital lease: إيجار بيتعامل كأنك اشتريت الأصل بالدين.
+Deferred taxes: ضرايب متأجلة.`;
+L.ch7+=`
+#ليه نهتم بالديون؟
+الدين فيه فايدة ثابتة لازم تتدفع، كسبت أو خسرت. كل ما الديون تزيد المخاطرة تزيد، بس لو الشركة بتكسب من الفلوس دي أكتر من فايدتها، الملاك بيستفيدوا.
+#إزاي تفهم العلاقة بين النسب
+المقام في D/E (الملكية) أصغر من المقام في Debt ratio (كل الأصول)، فـ D/E دايمًا أكبر. ولما تطرح الـ Intangibles المقام يصغر أكتر. يعني: Debt to tangible > Debt/Equity > Debt ratio.
+ليه نطرح Intangibles؟ عشان وقت التصفية الشهرة والبراءات صعب تتباع.
+Capitalization بيبص على التمويل طويل الأجل بس: قد إيه منه ديون.
+#TIE بالتفصيل
+بنستخدم EBIT مش NI لأن الفايدة بتتدفع قبل الضريبة. أقل من 1 معناها الربح مش مكفي الفايدة.
+يزيد لما: المبيعات تزيد أو المصاريف تقل أو الفايدة تقل. توزيعات الأرباح ملهاش تأثير.
+المحلل بيراجع كذا سنة وياخد أقل رقم كمؤشر أساسي.
+#Fixed charge coverage
+زي TIE بس بيضيف تلت الإيجار لأنه يعتبر فايدة مستخبية. عادة بيطلع أقل من TIE.
+#ديون ممكن متظهرش في الميزانية
+Operating leases و Pension plans و Joint ventures و Contingencies. لازم تقرا الإيضاحات.
+#عليها خلاف: نحسبها ديون ولا لأ؟
+Short-term liabilities و Reserves و Deferred taxes و Noncontrolling interest.`;
+L.ch8+=`
+#الهوامش الثلاثة
+Gross margin: بعد تكلفة البضاعة بس. بيقل لو التكلفة زادت أسرع من سعر البيع، أو السعر نزل للمنافسة، أو المبيعات اتحولت لمنتجات ربحها أقل، أو فيه سرقة.
+Operating margin: بعد كمان مصاريف التشغيل. Net margin: بعد كل حاجة.
+#البنود غير المتكررة
+Discontinued operations و Extraordinary items وتغيير المبدأ المحاسبي بنستبعدها لأنها مش هتتكرر. الفايدة مصروف متكرر.
+Equity earnings: نصيبنا من ربح شركة مستثمرين فيها، وغالبًا أكبر من الكاش اللي بييجي منها.
+#DuPont
+العائد بييجي من طريقين: ربح كبير في البيعة (محل دهب) أو دوران سريع (سوبر ماركت). لو الاتنين زادوا ROA لازم يزيد، ولو الاتنين قلوا لازم يقل، ولو واحد زاد والتاني قل يبقى حسب مين أقوى.
+#عائد لمين؟
+ROA لكل الممولين. ROI للممولين طويلي الأجل، فبنرجّع الفايدة بعد الضريبة لأنها نصيبهم. ROE للمساهمين. ROCE للعاديين بس، ودول أعلى مخاطرة.
+#الأصول الثابتة
+Sales ÷ Fixed assets يبقى عالي في شركة معتمدة على العمالة أو باعت أصول. ويبقى واطي في مصنع كله آلات أو لسه شاري أصول.
+شراء أصل آخر السنة بيكبّر المقام من غير ربح، فالعائد يقل.`;
+L.ch9+=`
+#الرافعة المالية DFL
+لو DFL = 2 و EBIT زاد 10%، الربح يزيد 20%. ولو EBIT قل 10% الربح يقل 20%. من غير فايدة DFL = 1. كويسة مع أرباح ثابتة أو بتزيد، وخطر مع أرباح بتقل.
+#EPS
+للسهم العادي بس، عشان كده بنطرح توزيعات الممتاز. ولو الأسهم اتغيرت خلال السنة بناخد متوسط مرجح بالشهور.
+#التوزيعات
+Payout = كام من الربح اتوزع. الباقي محتجز للتوسع (تقريبًا 1 − Payout). الشركات اللي بتكبر توزع قليل. مفيش نسبة مثالية ثابتة.
+سياسة التوزيع المستقرة معناها عادة نفس التوزيع للسهم.
+#القيمة الدفترية والسوقية
+الدفترية مبنية على التكلفة التاريخية. السوقية ممكن تختلف عشان الأرض غليت، أو استثمارات زادت، أو براءات قيمة، أو توقعات أرباح المستقبل.
+#P/E
+المستثمر مستعد يدفع كام مقابل جنيه ربح. عالي معناه متوقعين نمو.`;
+L.ch11+=`
+#ليه الترتيب ده؟
+موظف القرض عايز يتأكد إنك هترد الفلوس، فيبص على الديون. المدير المالي بيتحاسب على الربح، فيبص على EPS. المحاسب القانوني يهمه الربحية والسيولة. المحلل المالي يهمه عائد المساهمين.
+اتفاقيات القروض أكتر حاجة بتظهر فيها نسب الديون، وأهداف الشركة أكتر حاجة فيها نسب الربحية.`;
+L.ch12+=`
+#البنك معكوس
+وديعتك عندك أصل، وعند البنك التزام. القرض عندك دين، وعند البنك أصل بيكسب منه.
+البنك بيكسب من الفرق بين فايدة القروض وفايدة الودايع، وده الـ spread.
+#كل نسبة بتقول إيه
+Earning assets ÷ TA: قد إيه من أصوله شغالة. Equity ÷ TA: قد إيه من التمويل بتاع الملاك (أمان). Deposits times capital: الودايع كام ضعف الملكية. Loan loss coverage: يقدر يغطي القروض المعدومة كام مرة. Loans ÷ Deposits: سلّف قد إيه من الودايع.`;
+const H={
+ch7:`#الخطوات لأي مسألة ديون
+1) اجمع TL: المتداولة + الطويلة + Minority + Redeemable preferred + Deferred taxes.
+2) احسب TE: Common + APIC + Preferred (غير المسترد) + R/E − Retained loss − Treasury.
+3) TA = TL + TE. ولو مديك الأصول: اجمعها، و TE = TA − TL.
+4) طبق القانون المطلوب.
+#مثال محلول كامل
+CL 100k، Bonds 400k، Minority 10k، Redeemable PS 80k، Common 400k، APIC 180k، Retained loss 100k، Treasury 50k، Intangibles 30k.
+TL = 590k و TE = 400+180−100−50 = 430k و TA = 1,020k.
+Debt ratio = 590÷1020 = 57.8%. و D/E = 590÷430 = 137%.
+LTL = 400+10+80 = 490k، فـ Capitalization = 490÷920 = 53.3%.
+Debt to tangible = 590÷(430−30) = 147.5%.
+#مسألة TIE بفايدة مرسملة (طريقة الملزمة)
+EBT 200k، سندات 750k بفايدة 6% و40% مرسملة، إيجار 60k.
+المصروف 45k، فـ EBIT = 200+45 = 245k. المرسمل = 45×40÷60 = 30k.
+TIE = 245÷75 = 3.27. و Fixed charge = (245+20)÷(75+20) = 2.79.`,
+ch8:`#الخطوات
+1) اكتب القانون المطلوب. 2) حط المعلوم. 3) المجهول طلّعه من المعادلة. 4) خد المتوسط لو مديك سنتين إلا لو قال year-end.
+#مسائل عكسية محلولة
+مخزون 180k و 200k ودوران 3.5: COGS = 190k × 3.5 = 665k.
+متوسط Gross A/R = 98.5k ودوران 8.8: المبيعات الآجلة = 866,800. ولو هي 80% من الإجمالي: Net sales = 866,800÷0.8 = 1,083,500.
+ROE 24% ومتوسط الملكية 510k: NI = 122,400.
+ROA 20%: متوسط الأصول = 122,400÷0.2 = 612k. وأول المدة 600k، فآخر المدة = 624k.
+#المسألة الشاملة: كمّل الناقص الأول
+Ending R/E = Beginning R/E + NI − Dividends، مثلاً 338+109−48 = 399k.
+Total assets = Total liabilities & equity = 1,000k.
+الأصل الناقص = الإجمالي − الباقي = 1000−30−130−170−650 = 20k.
+Tax rate لكل سنة = 66÷175 = 37.7%. وعدد الأسهم = 100k÷20 = 5,000.
+بعد كده كل نسبة تعويض مباشر.`,
+ch9:`#Book value خطوة بخطوة
+1) TE (لو مديك Common equity فهو شامل R/E). 2) عدد الممتاز = قيمته ÷ par. 3) اضرب في liquidation value. 4) اطرح واقسم على أسهم العادي.
+مثال: Common 100k (par 10)، Preferred 10k (par 100)، R/E 40k، تصفية 80. TE = 150k، الممتاز = 100×80 = 8k، BV = 142k÷10,000 = $14.2.
+#تعديل EPS
+EPS 2009 كان $2، وفي 2010 حصل split 2 for 1 وتوزيع أسهم 40%: يبقى 2÷2÷1.4 = $0.71. ولو فيه split مرتين في السنة اقسم مرتين.
+#DFL في 3 أشكال
+EBIT 150k و EBT 120k: DFL = 1.25. ولو DFL 1.5 و EBIT قل 40%: NI يقل 60%. ولو NI زاد 60%: EBIT زاد 40%.
+#مسألة امتحان شاملة
+سندات 40M بـ 6%، ممتاز 3% (par 200) 40M، عادي (par 20) 20M، APIC 30M، R/E 70M، و ROCE 10%.
+TE = 160M. توزيع الممتاز 1.2M. NI = 10%×120M + 1.2M = 13.2M.
+ROI بضريبة 40% = (13.2+2.4×0.6)÷200 = 7.32%.
+EPS = 12M÷1M سهم = $12.
+BV بتصفية 190: الممتاز 200k سهم × 190 = 38M، فـ (160−38)÷1 = $122.`,
+ch12:`#الخطوات
+1) فرّق بين إيراد الفايدة ومصروفها. 2) Margin = الإيراد − المصروف. 3) خد المتوسط للأصول والودايع.
+#مثال
+EBT 5M ومخصص خسائر القروض 1M وصافي المعدوم 1.5M: التغطية = (5+1)÷1.5 = 4 مرات.`,
+fx:`#4 خطوات لأي عملية
+1) اكتب القيد. 2) شوف اتغير إيه: CA، أصول سريعة، Cash، CL، TL، TA، Equity، EBIT، الفايدة. 3) طبق على كل نسبة. 4) لو البسط والمقام اتغيروا سوا، جرّب أرقام.
+#مثال: بيع بضاعة بخسارة
+Cash +80، Loss 20، Inventory −100.
+CA قلت 20، فـ Current يقل. الكاش زاد، فـ Quick و Cash يزيدوا. NI و Equity يقلوا، فـ D/E يزيد.
+#تجربة الأرقام
+Current = 200÷100 = 2، ادفع 50: 150÷50 = 3، زاد.
+Cash = 50÷100 = 0.5، ادفع 25: 25÷75 = 0.33، قل.`};
+const K={
+ch7:`Minority interest في Debt ratio؟|Liability
+Redeemable preferred stock؟|Liability
+Treasury stock؟|بتتطرح من Equity
+الأعلى أحسن في أنهي نسب ديون؟|TIE و Fixed charge coverage`,
+ch8:`Gross A/R|Net A/R + AFDA
+ROI: ليه (1 − tax)؟|لأن الفايدة بتوفر ضريبة
+أعلى وأقل عائد؟|ROCE الأعلى و ROA الأقل`,
+ch9:`Stock split بيغير Total equity؟|لأ، بيغير عدد الأسهم بس
+توزيعات الممتاز في EPS؟|بتتطرح من NI`};
+const $$=(t)=>{const b=document.querySelector('main');let d;t.split('\n').forEach(r=>{if(r[0]=='#'){const first=!d;d=el('details');d.open=first;d.append(el('summary','',r.slice(1)));b.append(d)}else if(r[0]=='='){const f=el('div','f',r.slice(1));f.dir='ltr';d.append(f)}else d.append(el('p','',r))})};
+const qa=t=>t.split('|').slice(0,2);
+function cardsOf(k){const c=[];L[k].split('\n').forEach(t=>{if(t[0]!='=')return;const f=t.slice(1),i=f.indexOf(' = '),j=f.indexOf(': ');if(i>0)c.push([f.slice(0,i)+' = ؟',f]);else if(j>0)c.push([f.slice(0,j),f.slice(j+2)])});
+if(Q[k])c.push(...Q[k].split('\n').map(qa));if(K[k])c.push(...K[k].split('\n').map(qa));
+if(k=='fx')F.forEach(([n,s])=>c.push([n.replace('★ ',''),C.map((v,i)=>v+': '+W[s[i]]).join('\n')]));
+if(k=='err')c.push(...E.map(qa));return c}
+function deck(main,cards){let q=[...cards],known=0,flip=0,x0=null,dx=0,moved=0;const info=el('p'),c=el('div','card'),bar=el('div','bar');
+const say=t=>{c.textContent=fix(t);c.dir=AR.test(t)?'rtl':'ltr'};
+const draw=()=>{flip=0;c.className='card';c.style.transform='';say(q.length?q[0][0]:'خلصت الكروت 🎉');info.textContent=`فاضل ${q.length} | عرفت ${known}`};
+const act=yes=>{if(!q.length)return;const t=q.shift();if(yes)known++;else q.push(t);draw()};
+c.tabIndex=0;
+c.onclick=()=>{if(moved||!q.length)return;flip^=1;say(q[0][flip]);c.classList.toggle('back',!!flip)};
+c.onkeydown=e=>{if(e.key=='Enter'){moved=0;c.onclick()}};
+c.onpointerdown=e=>{x0=e.clientX;dx=moved=0;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>8){moved=1;c.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`}};
+c.onpointerup=c.onpointercancel=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>80)act(dx>0);else c.style.transform='';dx=0};
+[['↻ لسه',()=>act(false)],['✔ عرفتها',()=>act(true)],['لخبط',()=>{q.sort(()=>Math.random()-.5);draw()}],['من الأول',()=>{q=[...cards];known=0;draw()}]].forEach(([t,f])=>{const b=el('button','',t);b.onclick=f;bar.append(b)});
+main.append(el('p','','دوس على الكارت يتقلب. اسحب يمين لو عرفتها، وشمال لو لسه.'),info,c,bar);draw()}
+function show(){const main=document.querySelector('main'),[h,s]=location.hash.slice(1).split('/'),k=N[h]?h:'start';main.textContent='';nav.textContent='';
+for(const i in N){const b=el('button',i==k?'on':'',N[i]);b.onclick=()=>location.hash=i;nav.append(b)}
+const tabs={l:['📖 الشرح',()=>$$(L[k])]};
+if(H[k])tabs.h=['🧮 طرق الحل',()=>$$(H[k])];
+const cards=cardsOf(k);if(cards.length)tabs.c=['🃏 كروت',()=>deck(main,cards)];
+if(G[k])tabs.g=['✏️ مسائل',()=>{const b=el('button','new','هات سؤال جديد'),box=el('div');b.onclick=()=>box.prepend(card(P(G[k])()));G[k].forEach(g=>box.append(card(g())));main.append(b,box)}];
+if(Q[k])tabs.q=['❓ أسئلة',()=>Q[k].split('\n').forEach(t=>main.append(card(t)))];
+if(k=='err'&&E.length)tabs.q=['❓ أسئلة',()=>E.forEach(t=>main.append(card(t)))];
+const cur=tabs[s]?s:'l',sub=el('div','bar sub');for(const i in tabs){const b=el('button',i==cur?'on':'',tabs[i][0]);b.onclick=()=>location.hash=k+'/'+i;sub.append(b)}main.append(sub);tabs[cur][1]();
+if(k=='fx'&&cur=='l'){const t=el('div','t'),tb=el('table');t.append(tb);[['Transaction',...C],...F.map(([n,r])=>[n,...r])].forEach(r=>{const tr=tb.insertRow();r.forEach(v=>tr.insertCell().textContent=v)});main.append(el('h2','','جدول الـ40 عملية'),t)}
+scrollTo(0,0)}
+onhashchange=show;show();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'IBM Plex Sans Arabic',Cairo,Tahoma,sans-serif;line-height:1.9;-webkit-tap-highlight-color:transparent}
+header{max-width:none;background:#0d4f36;color:#fff;padding:22px max(16px,calc(50% - 360px))}header h1{color:#fff;font-size:2.2rem}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;max-width:720px;margin:auto;padding:10px 12px;background:var(--bg);scrollbar-width:none}
+button{min-height:44px;border-radius:10px;transition:transform .12s,background .2s}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+nav button{border-radius:99px;padding:4px 16px}
+.sub{background:var(--card);padding:5px;border:1px solid var(--line);border-radius:14px}.sub button{border:0}
+details,.q{border-radius:14px;padding:14px 16px;margin:12px 0}summary{font-size:1.08rem;color:var(--g);min-height:32px}
+.f{border:0;border-bottom:3px double var(--line);background:color-mix(in srgb,var(--g) 9%,transparent);border-radius:8px 8px 0 0;padding:8px 12px}
+#m{animation:in .22s ease-out;padding-bottom:90px}@keyframes in{from{opacity:0}}
+.tm{border-bottom:2px dotted var(--g);cursor:pointer}
+#pg{position:fixed;top:env(safe-area-inset-top,0);left:0;height:3px;background:#e0a100;z-index:9}
+.fl{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;width:46px;height:46px;border-radius:50%}
+#tip{position:fixed;inset:auto 12px calc(70px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:var(--card);border:2px solid var(--g);border-radius:14px;padding:12px;z-index:10;display:flex;gap:10px;align-items:center}#tip[hidden]{display:none}#tip div{flex:1}
+#find{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.w{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.w div{flex:1}.w b{display:block;direction:ltr;text-align:right}
+.pn{display:flex;gap:8px;margin-top:24px}.pn button{flex:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+const T=`Balance Sheet|قائمة المركز المالي
+Income Statement|قائمة الدخل
+Assets|الأصول
+Liabilities|الالتزامات (الخصوم)
+Equity|حقوق الملكية
+Current Assets|أصول متداولة
+Fixed Assets|أصول ثابتة
+Intangibles|أصول غير ملموسة
+Goodwill|الشهرة
+Patents|براءات الاختراع
+Trademarks|العلامات التجارية
+Inventory|المخزون
+Accounts Receivable|العملاء (المدينون)
+Accounts Payable|الموردون (الدائنون)
+AFDA|مخصص الديون المشكوك فيها
+Net Sales|صافي المبيعات
+COGS|تكلفة البضاعة المباعة
+Gross Profit|مجمل الربح
+Operating Expenses|مصروفات التشغيل
+EBIT|الربح قبل الفوايد والضرايب
+EBT|الربح قبل الضريبة
+Net Income|صافي الربح
+Common Stock|الأسهم العادية
+Preferred Stock|الأسهم الممتازة
+APIC|علاوة إصدار الأسهم
+Retained Earnings|الأرباح المحتجزة
+Treasury Stock|أسهم الخزينة
+Par Value|القيمة الاسمية
+Liquidation Value|قيمة التصفية
+Bonds|السندات
+Dividends|توزيعات الأرباح
+Minority Interest|حقوق الأقلية
+Deferred Taxes|ضرايب مؤجلة
+Capital Lease|إيجار تمويلي
+Contingencies|التزامات محتملة
+Debt Ratio|نسبة الديون
+TIE|عدد مرات تغطية الفوايد
+Fixed Charge Coverage|تغطية الأعباء الثابتة
+Capitalized Interest|فايدة مرسملة على تكلفة أصل
+Turnover|معدل الدوران
+ROA|العائد على الأصول
+ROI|العائد على الاستثمار
+ROE|العائد على حقوق الملكية
+ROCE|العائد على حقوق حملة الأسهم العادية
+DuPont|تحليل ديبونت: هامش الربح × دوران الأصول
+EPS|ربحية السهم
+DPS|نصيب السهم من التوزيعات
+DFL|درجة الرافعة المالية
+Stock Split|تجزئة السهم
+Stock Dividend|توزيعات في صورة أسهم
+Earning Assets|أصول مدرة للفايدة
+Deposits|الودايع
+Spread|الفرق بين فايدة القروض وفايدة الودايع`.split('\n').map(r=>r.split('|'));
+N.terms='المصطلحات';L.terms='#المصطلحات\n'+T.map(t=>'='+t[0]+': '+t[1]).join('\n');
+const mk2=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e};
+const say=w=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
+const spk=w=>{const b=mk2('button','','🔊');b.setAttribute('aria-label','نطق '+w);b.onclick=()=>say(w);return b};
+const tip=mk2('div'),pg=mk2('div'),up=mk2('button','fl','↑'),th=mk2('button','fl','🌓');tip.id='tip';tip.hidden=true;pg.id='pg';up.style.left='14px';th.style.right='14px';up.setAttribute('aria-label','لفوق');th.setAttribute('aria-label','الوضع الليلي');document.body.append(tip,pg,up,th);
+const root=document.documentElement;try{if(localStorage.fsaT)root.dataset.theme=localStorage.fsaT}catch(e){}
+th.onclick=()=>{const d=root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.fsaT=root.dataset.theme}catch(e){}};
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>{pg.style.width=100*scrollY/Math.max(1,root.scrollHeight-innerHeight)+'%'},{passive:true});
+document.querySelector('header').after(document.getElementById('nav'));
+const re=new RegExp('\\b('+T.map(t=>t[0]).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
+function go(){show();tip.hidden=true;const m=document.getElementById('m'),k=location.hash.slice(1).split('/')[0]||'start';
+if(k=='terms'&&!/\/c$/.test(location.hash)){m.querySelectorAll('details').forEach(d=>d.remove());const f=mk2('input'),box=mk2('div');f.id='find';f.placeholder='دوّر على مصطلح بالإنجليزي أو العربي';
+T.forEach(([en,ar])=>{const r=mk2('div','w'),d=mk2('div');d.append(mk2('b','',en),mk2('span','',ar));r.append(d,spk(en));box.append(r)});
+f.oninput=()=>[...box.children].forEach(r=>r.style.display=r.textContent.toLowerCase().includes(f.value.trim().toLowerCase())?'':'none');m.append(f,box)}
+m.querySelectorAll('details p').forEach(p=>{const a=p.textContent.split(re);if(a.length<2)return;p.textContent='';a.forEach((s,i)=>{if(i%2){const x=mk2('span','tm',s);x.tabIndex=0;x.onclick=x.onkeydown=e=>{if(e.key&&e.key!='Enter')return;const t=T.find(t=>t[0].toLowerCase()==s.toLowerCase()),d=mk2('div'),c=mk2('button','','✕');d.append(mk2('b','',t[0]),mk2('div','',t[1]));c.onclick=()=>tip.hidden=true;tip.textContent='';tip.append(d,spk(t[0]),c);tip.hidden=false};p.append(x)}else p.append(s)})});
+const keys=Object.keys(N),i=keys.indexOf(k),pn=mk2('div','pn');[[i-1,'السابق: '],[i+1,'التالي: ']].forEach(([j,l])=>{if(!keys[j])return;const b=mk2('button','',l+N[keys[j]]);b.onclick=()=>location.hash=keys[j];pn.append(b)});m.append(pn);
+document.querySelector('nav .on')?.scrollIntoView({inline:'center',block:'nearest'});
+m.style.animation='none';m.offsetWidth;m.style.animation='';scrollTo(0,0)}
+onhashchange=go;go();
+</script>
+</body>
+</html>
